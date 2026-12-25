@@ -14,14 +14,14 @@ export default async function Page() {
   );
 
   return (
-    <div className="grid grid-cols-2 justify-center gap-2">
+    <div className="grid grid-cols-2 justify-center gap-2 text-sm">
       {[...months].map((month) => (
         <div className="overflow-hidden rounded-md bg-mauve-200" key={month}>
-          <h3 className="bg-mauve-300 p-3 font-bold">{toMonth(month)}</h3>
+          <h3 className="bg-mauve-300 p-3 py-2 font-bold">{toMonth(month)}</h3>
           <div className="space-y-2 p-3">
             {spendingTypeEnum.enumValues.map((type) => (
               <div className="flex items-center gap-4" key={type}>
-                {getSpendingIcon(type, 20)}
+                {getSpendingIcon(type, 16)}
                 {toCurrency(totals.get(`${type}:${month}`) ?? 0)}
               </div>
             ))}
