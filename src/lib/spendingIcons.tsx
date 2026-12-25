@@ -2,6 +2,18 @@ import { Cookie, HouseHeart, Balloon, Diamond } from 'lucide-react';
 import { type SpendingTypes } from '../db/schema';
 import { type ReactElement } from 'react';
 
+type SpendingConfig = {
+  label: string;
+  icon: ReactElement;
+};
+
+export const SPENDING_CONFIG = {
+  food: { label: 'Essen', icon: getSpendingIcon('food') },
+  household: { label: 'Haushalt', icon: getSpendingIcon('household') },
+  fun: { label: 'Freizeit', icon: getSpendingIcon('fun') },
+  misc: { label: 'Sonstiges', icon: getSpendingIcon('misc') },
+} satisfies Record<SpendingTypes[number], SpendingConfig>;
+
 export type SpendingTypeIcon = {
   spendingType: SpendingTypes[number];
   icon: ReactElement;

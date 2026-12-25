@@ -12,6 +12,10 @@
   --font-mono: var(--font-geist-mono);
   --color-alex: var(--color-rose-400);
   --color-selly: var(--color-sky-400);
+  --color-food: var(--color-pink-300);
+  --color-fun: var(--color-purple-300);
+  --color-household: var(--color-olive-300);
+  --color-misc: var(--color-teal-300);
 }
 
 @theme {
