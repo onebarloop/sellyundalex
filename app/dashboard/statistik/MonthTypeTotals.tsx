@@ -41,12 +41,9 @@ function PieChart({ data }: { data: TotalsByMonthAndType }) {
         datasets: [
           {
             data: data.map((item) => item.total ?? 0),
-            backgroundColor: [
-              styles.getPropertyValue('--color-food'),
-              styles.getPropertyValue('--color-fun'),
-              styles.getPropertyValue('--color-household'),
-              styles.getPropertyValue('--color-misc'),
-            ],
+            backgroundColor: data.map((item) =>
+              styles.getPropertyValue(`--color-${item.type}`),
+            ),
             hoverOffset: 4,
           },
         ],
