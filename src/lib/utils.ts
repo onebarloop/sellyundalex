@@ -1,5 +1,3 @@
-import { User } from '../db/schema';
-
 export function toCurrency(amount: number) {
   return new Intl.NumberFormat('de-DE', {
     style: 'currency',
@@ -9,7 +7,10 @@ export function toCurrency(amount: number) {
 
 export function toMonth(date: string) {
   const dateobj = new Date(date);
-  return new Intl.DateTimeFormat('de-DE', { month: 'long' }).format(dateobj);
+  return new Intl.DateTimeFormat('de-DE', {
+    month: 'long',
+    year: '2-digit',
+  }).format(dateobj);
 }
 
 export function toCents(value: FormDataEntryValue | null) {
