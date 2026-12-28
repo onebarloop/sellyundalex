@@ -20,7 +20,7 @@ export default function SpendingForm() {
       trigger={
         <Button
           onClick={() => setShow(true)}
-          className="bg-active fixed right-6 bottom-6 z-50 rounded-md border-3"
+          className="bg-active fixed right-6 bottom-6 rounded-md border-3"
         >
           <HandCoins size={40} />
         </Button>
