@@ -31,7 +31,7 @@ export default function SettingsForm() {
       />
       {state?.error}
       {state?.success}
-      <Button className="bg-rose-400" type="submit" disabled={!inputValue}>
+      <Button className="bg-active" type="submit" disabled={!inputValue}>
         Passwort ändern
       </Button>
     </form>

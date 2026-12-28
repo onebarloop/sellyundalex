@@ -72,7 +72,7 @@ export default function UpdateForm({ spending, userName }: Props) {
           value={spending.id}
         />
         <Button
-          className="text-foreground border-foreground mt-8 flex w-full items-center justify-between self-end rounded-md border-3 bg-rose-400 py-3 text-3xl font-bold"
+          className="text-foreground border-foreground bg-active mt-8 flex w-full items-center justify-between self-end rounded-md border-3 py-3 text-3xl font-bold"
           type="submit"
         >
           <span>Update</span>

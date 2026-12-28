@@ -9,7 +9,7 @@ export default function RadioGroup({
   const spendingTypes = getSpendingIcons(30);
 
   return (
-    <div className="flex w-full overflow-hidden rounded-md bg-rose-100">
+    <div className="bg-active-subtle/50 flex w-full overflow-hidden rounded-md">
       {spendingTypes.map(({ spendingType, icon }, i) => (
         <div className="flex-1" key={spendingType}>
           <input
@@ -21,7 +21,7 @@ export default function RadioGroup({
             type="radio"
           ></input>
           <label
-            className="peer-checked:text-background flex justify-center p-2 peer-checked:bg-rose-500"
+            className="peer-checked:bg-active flex justify-center p-2"
             htmlFor={spendingType}
           >
             {icon}

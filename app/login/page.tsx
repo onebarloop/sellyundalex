@@ -19,7 +19,7 @@ export default function LoginPage() {
           <Input className="p-2 text-lg" id="password" type="password" />
 
           <Button
-            className="text-foreground border-foreground flex items-center justify-between rounded border-3 bg-rose-400 text-lg font-bold"
+            className="text-foreground border-foreground bg-active flex items-center justify-between rounded border-3 text-lg font-bold"
             type="submit"
             disabled={isPending}
           >

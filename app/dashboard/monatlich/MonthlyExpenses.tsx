@@ -25,7 +25,7 @@ export default function MonthlyExpenses({
       initialSlide={data.length}
       pagination={{
         el: '.swiper-pagination',
-        bulletActiveClass: 'bg-rose-400! opacity-100!',
+        bulletActiveClass: 'bg-active! opacity-100!',
       }}
       // navigation={{
       //   nextEl: '.swiper-button-next',

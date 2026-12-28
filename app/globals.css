@@ -10,11 +10,23 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --color-alex: var(--color-rose-400);
-  --color-selly: var(--color-sky-400);
+
+  --color-alex: var(--color-rose-300);
+  --color-selly: var(--color-sky-300);
+
+  --color-food: var(--color-pink-300);
+  --color-fun: var(--color-purple-300);
+  --color-household: var(--color-olive-300);
+  --color-misc: var(--color-teal-300);
+
+  --color-active: var(--color-fuchsia-300);
+  --color-active-accent: var(--color-fuchsia-500);
+  --color-active-subtle: var(--color-fuchsia-100);
 }
 
 :root {
+  --color-alex: var(--color-rose-300);
+  --color-selly: var(--color-sky-300);
   --color-food: var(--color-pink-300);
   --color-fun: var(--color-purple-300);
   --color-household: var(--color-olive-300);

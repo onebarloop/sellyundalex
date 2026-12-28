@@ -101,7 +101,7 @@ function Spending({
           >
             <Button
               onClick={() => remove(spending)}
-              className="text-foreground border-foreground mt-8 flex items-center gap-4 rounded-md border-3 bg-rose-400 py-3 text-3xl font-bold"
+              className="text-foreground border-foreground bg-active mt-8 flex items-center gap-4 rounded-md border-3 py-3 text-3xl font-bold"
             >
               <ShieldAlert size={40} />
               <span>Sicher?</span>

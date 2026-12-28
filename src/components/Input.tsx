@@ -31,7 +31,7 @@ export default function Input({
       onChange={onChange}
       autoComplete={autocomplete}
       defaultValue={defaultValue}
-      className={`${className} text-foreground outline-foreground rounded-md bg-rose-100 p-2`}
+      className={`${className} text-foreground outline-foreground bg-active-subtle rounded-md p-2`}
     />
   );
 }
