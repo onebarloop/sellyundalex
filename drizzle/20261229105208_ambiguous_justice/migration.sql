@@ -1,0 +1,1 @@
+ALTER TABLE "spendings" ADD CONSTRAINT "spendings_spender_id_users_id_fkey" FOREIGN KEY ("spender_id") REFERENCES "users"("id");

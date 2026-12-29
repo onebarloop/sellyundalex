@@ -5,7 +5,6 @@ import {
   timestamp,
   pgEnum,
 } from 'drizzle-orm/pg-core';
-import { defineRelations } from 'drizzle-orm';
 
 export const users = pgTable('users', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -27,18 +26,11 @@ export const spendings = pgTable('spendings', {
   amount: integer().default(0).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   spendingDate: timestamp('spending_date').defaultNow().notNull(),
-  spenderId: integer('spender_id').notNull(),
+  spenderId: integer('spender_id')
+    .references(() => users.id)
+    .notNull(),
   spendingType: spendingTypeEnum().default('food'),
 });
-
-export const relations = defineRelations({ users, spendings }, (r) => ({
-  spendings: {
-    spender: r.one.users({
-      from: r.spendings.spenderId,
-      to: r.users.id,
-    }),
-  },
-}));
 
 export type Spending = typeof spendings.$inferSelect;
 export type User = typeof users.$inferSelect;
