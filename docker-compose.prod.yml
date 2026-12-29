@@ -5,7 +5,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: sellundalex-app
+    image: sellyundalex-app
     container_name: next_live_app
     restart: always
     ports:
@@ -21,7 +21,7 @@ services:
         condition: service_completed_successfully
 
   postgres_prod:
-    image: postgres:15-alpine
+    image: postgres:19-alpine
     container_name: postgres_live_db
     restart: always
     environment:
@@ -34,10 +34,10 @@ services:
       timeout: 5s
       retries: 10
     volumes:
-      - pgdata_prod:/var/lib/postgresql/data
+      - pgdata_prod_v19:/var/lib/postgresql
 
   migrate:
-    image: sellundalex-app
+    image: sellyundalex-app
     command: ['node', 'db-scripts.js', '--migrate', '--seed']
     environment:
       - NODE_ENV=production
@@ -48,4 +48,4 @@ services:
         condition: service_healthy
 
 volumes:
-  pgdata_prod:
+  pgdata_prod_v19:
