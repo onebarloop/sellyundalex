@@ -1,18 +1,9 @@
-import { Suspense } from 'react';
 import { verifySession } from '@/src/lib/session';
 import { totalsByMonthAndType } from '@/src/db/queries';
 
 import MonthTypeTotal from './MonthTypeTotals';
 
-export default function Page() {
-  return (
-    <Suspense fallback={<p className="p-2 text-sm">Lade Statistik...</p>}>
-      <StatisticsContent />
-    </Suspense>
-  );
-}
-
-async function StatisticsContent() {
+export default async function Page() {
   await verifySession();
 
   const data = await totalsByMonthAndType();

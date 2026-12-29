@@ -4,9 +4,9 @@ import { db } from '@/src/db/db';
 import { spendings, type Spending } from '../db/schema';
 import { verifySession } from '../lib/session';
 import { eq } from 'drizzle-orm';
+import { revalidatePath } from 'next/cache';
 import { toCents } from '../lib/utils';
 import { spendingTypeEnum } from '../db/schema';
-import { updateTag } from 'next/cache';
 
 export async function add(formData: FormData) {
   const { userId } = await verifySession();
@@ -26,11 +26,11 @@ export async function add(formData: FormData) {
     spendingType: spendingType,
   });
 
-  updateTag('spendings');
+  revalidatePath('/');
 }
 
 export async function update(formData: FormData) {
-  await verifySession();
+  const { userId } = await verifySession();
 
   const spending = formData.get('spending');
   const amount = formData.get('amount');
@@ -51,7 +51,7 @@ export async function update(formData: FormData) {
       spendingType,
     })
     .where(eq(spendings.id, spendingId));
-  updateTag('spendings');
+  revalidatePath('/');
 }
 
 export async function remove(spending: Spending) {
@@ -59,5 +59,5 @@ export async function remove(spending: Spending) {
   if (userId === spending.spenderId) {
     await db.delete(spendings).where(eq(spendings.id, spending.id));
   }
-  updateTag('spendings');
+  revalidatePath('/');
 }

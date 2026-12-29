@@ -3,13 +3,9 @@ import 'server-only';
 import { db } from '@/src/db/db';
 import { sum, sql, desc, eq } from 'drizzle-orm';
 import { spendings, users } from '@/src/db/schema';
-import { cacheTag, cacheLife } from 'next/cache';
 
-const spendingsWithSpender = async () => {
-  'use cache';
-  cacheLife('hours');
-  cacheTag('spendings');
-  return await db.query.spendings.findMany({
+const spendingsWithSpender = async () =>
+  await db.query.spendings.findMany({
     with: {
       spender: true,
     },
@@ -17,7 +13,6 @@ const spendingsWithSpender = async () => {
       spendingDate: 'desc',
     },
   });
-};
 
 type SpendingWithSpender = Awaited<ReturnType<typeof spendingsWithSpender>>;
 
@@ -56,9 +51,6 @@ const usersPerMonth = async () =>
 type UsersPerMonth = Awaited<ReturnType<typeof usersPerMonth>>;
 
 const totalsAndUsersPerMonth = async () => {
-  'use cache';
-  cacheLife('hours');
-  cacheTag('spendings');
   const [totals, users] = await Promise.all([
     totalsPerMonth(),
     usersPerMonth(),
@@ -80,12 +72,8 @@ type TotalsAndUsersPerMonth = Awaited<
   ReturnType<typeof totalsAndUsersPerMonth>
 >;
 
-const totalsByMonthAndType = async () => {
-  'use cache';
-  cacheLife('hours');
-  cacheTag('spendings');
-
-  return await db
+const totalsByMonthAndType = async () =>
+  await db
     .select({
       month: sql<string>`DATE_TRUNC('month', ${spendings.spendingDate})::date`,
       total: sum(spendings.amount).mapWith(Number),
@@ -97,7 +85,6 @@ const totalsByMonthAndType = async () => {
       spendings.spendingType,
     )
     .orderBy(desc(sql`DATE_TRUNC('month', ${spendings.spendingDate})`));
-};
 
 type TotalsByMonthAndType = Awaited<ReturnType<typeof totalsByMonthAndType>>;
 
