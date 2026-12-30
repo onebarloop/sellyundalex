@@ -1,11 +1,12 @@
 import Nav from './Nav';
 
-import { LogOut, Settings } from 'lucide-react';
+import { LogOut, Settings, Heart } from 'lucide-react';
 import { logout } from '@/src/actions/auth';
 import Button from '@/src/components/Button';
 import { verifySession } from '@/src/lib/session';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { getUserData } from '@/src/db/queries';
 
 export default function Header() {
   return (
@@ -35,6 +36,12 @@ export default function Header() {
 }
 
 async function Welcome() {
-  const { username } = await verifySession();
-  return <span className="text-sm">Hallo {username}</span>;
+  const { username, userId } = await verifySession();
+  const user = await getUserData(userId);
+  return (
+    <div className="flex items-center gap-2">
+      <Heart fill={user.color} />
+      <span className="text-sm">Hallo {username}</span>
+    </div>
+  );
 }
