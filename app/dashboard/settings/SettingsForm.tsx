@@ -9,7 +9,7 @@ import { UserData } from '@/src/db/queries';
 export default function SettingsForm({ user }: { user: UserData }) {
   return (
     <div className="flex flex-col gap-4">
-      <PreferencesForm userColor={user.color} />
+      <PreferencesForm key={user.color} userColor={user.color} />
       <PasswordForm />
     </div>
   );
@@ -60,10 +60,9 @@ function PreferencesForm({ userColor }: { userColor: string }) {
     undefined,
   );
 
-  const handleSubmit = (formData: FormData) => {
-    formAction(formData);
-  };
+  const [selected, setSelected] = useState(userColor);
 
+  console.log(selected);
   const colors = [
     'oklch(80.8% 0.114 19.571)',
     'oklch(83.7% 0.128 66.29)',
@@ -87,29 +86,34 @@ function PreferencesForm({ userColor }: { userColor: string }) {
   return (
     <form
       className="flex flex-col gap-2 overflow-hidden rounded-md border-2 border-mauve-400"
-      action={handleSubmit}
+      action={formAction}
     >
-      <h3 className="bg-mauve-300 p-2 font-bold">Farbsettings</h3>
-      <div className="flex flex-wrap gap-2 px-2">
+      <h3 className="bg-mauve-300 p-2 font-bold">Userfarbe</h3>
+      <div className="grid grid-cols-7 gap-2 px-2">
         {colors.map((color) => (
           <label
             style={{ backgroundColor: color }}
-            className="h-12 w-12 rounded-md ring-black/50 has-checked:ring-2"
+            className="aspect-square w-full rounded-md ring-black/50 has-checked:ring-2"
             key={color}
           >
             <input
               className="hidden"
               id={color}
               name="color"
-              defaultValue={color}
+              value={color}
               type="radio"
-              defaultChecked={color === userColor}
+              checked={color === selected}
+              onChange={(e) => setSelected(e.target.value)}
             />
           </label>
         ))}
       </div>
       <div className="p-2">
-        <Button className="bg-active" type="submit">
+        <Button
+          className="bg-active"
+          type="submit"
+          disabled={selected === userColor}
+        >
           Farbe ändern
         </Button>
       </div>
