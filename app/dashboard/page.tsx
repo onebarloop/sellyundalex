@@ -1,10 +1,10 @@
-import { verifySession } from '@/src/lib/session';
+import { getCurrentUser } from '@/src/lib/session';
 import Spendings from './components/Spendings';
 import { spendingsWithSpender } from '@/src/db/queries';
 
 export default async function DashboardPage() {
-  const { username } = await verifySession();
+  const user = await getCurrentUser();
   const spendings = await spendingsWithSpender();
 
-  return <Spendings spendings={spendings} userName={username} />;
+  return <Spendings spendings={spendings} userName={user.name} />;
 }

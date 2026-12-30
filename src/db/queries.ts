@@ -107,7 +107,7 @@ const getUserData = async (id: number) => {
   'use cache';
   cacheTag('users');
   const result = await db
-    .select({ name: users.name, color: users.color })
+    .select({ name: users.name, color: users.color, id: users.id })
     .from(users)
     .where(eq(users.id, id));
   return result[0];

@@ -2,14 +2,14 @@
 
 import { db } from '@/src/db/db';
 import { spendings, type Spending } from '../db/schema';
-import { verifySession } from '../lib/session';
+import { getCurrentUser } from '../lib/session';
 import { eq } from 'drizzle-orm';
 import { toCents } from '../lib/utils';
 import { spendingTypeEnum } from '../db/schema';
 import { updateTag } from 'next/cache';
 
 export async function add(formData: FormData) {
-  const { userId } = await verifySession();
+  const { id } = await getCurrentUser();
 
   const spending = formData.get('spending');
   const amount = formData.get('amount');
@@ -22,7 +22,7 @@ export async function add(formData: FormData) {
   await db.insert(spendings).values({
     title: String(spending),
     amount: fixed,
-    spenderId: userId,
+    spenderId: id,
     spendingType: spendingType,
   });
 
@@ -30,7 +30,7 @@ export async function add(formData: FormData) {
 }
 
 export async function update(formData: FormData) {
-  const { userId } = await verifySession();
+  const { id } = await getCurrentUser();
 
   const spending = formData.get('spending');
   const amount = formData.get('amount');
@@ -43,7 +43,7 @@ export async function update(formData: FormData) {
 
   const fixed = toCents(amount);
 
-  if (userId === spenderId) {
+  if (id === spenderId) {
     await db
       .update(spendings)
       .set({
@@ -58,8 +58,8 @@ export async function update(formData: FormData) {
 }
 
 export async function remove(spending: Spending) {
-  const { userId } = await verifySession();
-  if (userId === spending.spenderId) {
+  const { id } = await getCurrentUser();
+  if (id === spending.spenderId) {
     await db.delete(spendings).where(eq(spendings.id, spending.id));
   }
   updateTag('spendings');

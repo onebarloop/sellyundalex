@@ -1,11 +1,8 @@
-import { verifySession } from '@/src/lib/session';
 import { totalsByMonthAndType } from '@/src/db/queries';
 
 import MonthTypeTotal from './MonthTypeTotals';
 
 export default async function Page() {
-  await verifySession();
-
   const data = await totalsByMonthAndType();
 
   return (

@@ -35,7 +35,7 @@ export async function login(
       return { error: 'Ungültige Zugangsdaten.' };
     }
 
-    await createSession(user.id, user.name);
+    await createSession(user.id);
   } catch (error) {
     console.error('Login-Fehler:', error);
     return { error: 'Interner Serverfehler.' };

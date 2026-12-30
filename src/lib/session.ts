@@ -2,19 +2,15 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { SignJWT, jwtVerify, type JWTPayload } from 'jose';
 import { redirect } from 'next/navigation';
+import { getUserData } from '../db/queries';
 
 const SECRET = new TextEncoder().encode(process.env.SESSION_SECRET);
 
 interface ExtendedPayload extends JWTPayload {
-  username: string;
   userId: number;
 }
 
-export async function encrypt(payload: {
-  userId: number;
-  username: string;
-  expiresAt: Date;
-}) {
+export async function encrypt(payload: { userId: number; expiresAt: Date }) {
   return await new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
@@ -34,9 +30,9 @@ export async function decrypt(token: string | undefined = '') {
   }
 }
 
-export async function createSession(userId: number, username: string) {
+export async function createSession(userId: number) {
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-  const token = await encrypt({ userId, username, expiresAt });
+  const token = await encrypt({ userId, expiresAt });
 
   const cookieStore = await cookies();
   cookieStore.set('session_token', token, {
@@ -48,23 +44,30 @@ export async function createSession(userId: number, username: string) {
   });
 }
 
-export async function verifySession() {
-  'use cache: private';
+async function verifySession() {
   const cookieStore = await cookies();
 
   const token = cookieStore.get('session_token')?.value;
   const session = await decrypt(token);
 
-  // Wenn der Token ungültig oder nicht vorhanden ist -> Sofortiger Rauswurf
   if (!session?.userId) {
     redirect('/login');
   }
 
   return {
-    isAuth: true,
-    username: session.username,
     userId: session.userId,
   };
+}
+
+export async function getCurrentUser() {
+  'use cache: private';
+  const { userId } = await verifySession();
+  if (!userId) {
+    redirect('/login');
+  }
+
+  const user = await getUserData(userId);
+  return user;
 }
 
 export async function deleteSession() {
