@@ -26,27 +26,30 @@ function PasswordForm() {
 
   return (
     <form
-      className="flex flex-col gap-2 rounded-md bg-mauve-200 p-4"
+      className="flex flex-col gap-2 overflow-hidden rounded-md border-2 border-mauve-400"
       action={handleSubmit}
     >
-      <Input
-        onChange={(e) => setInputValue(e.target.value)}
-        id="password"
-        type="password"
-        name="password"
-        placeholder="Neues Passwort"
-      />
-      <Input
-        id="confirm"
-        type="password"
-        name="confirm"
-        placeholder="Passwort bestätigen"
-      />
+      <h3 className="bg-mauve-300 p-2 font-bold">Passwort ändern</h3>
+      <div className="flex flex-col gap-2 px-2 pb-2">
+        <Input
+          onChange={(e) => setInputValue(e.target.value)}
+          id="password"
+          type="password"
+          name="password"
+          placeholder="Neues Passwort"
+        />
+        <Input
+          id="confirm"
+          type="password"
+          name="confirm"
+          placeholder="Passwort bestätigen"
+        />
+        <Button className="bg-active" type="submit" disabled={!inputValue}>
+          Passwort ändern
+        </Button>
+      </div>
       {state?.error}
       {state?.success}
-      <Button className="bg-active" type="submit" disabled={!inputValue}>
-        Passwort ändern
-      </Button>
     </form>
   );
 }
@@ -62,17 +65,32 @@ function PreferencesForm({ userColor }: { userColor: string }) {
   };
 
   const colors = [
-    'oklch(88.5% 0.062 18.334)',
-    'oklch(92.4% 0.12 95.746)',
-    'oklch(91.7% 0.08 205.041)',
+    'oklch(80.8% 0.114 19.571)',
+    'oklch(83.7% 0.128 66.29)',
+    'oklch(87.9% 0.169 91.605)',
+    'oklch(90.5% 0.182 98.111)',
+    'oklch(89.7% 0.196 126.665)',
+    'oklch(87.1% 0.15 154.449)',
+    'oklch(84.5% 0.143 164.978)',
+    'oklch(85.5% 0.138 181.071)',
+    'oklch(86.5% 0.127 207.078)',
+    'oklch(82.8% 0.111 230.318)',
+    'oklch(80.9% 0.105 251.813)',
+    'oklch(78.5% 0.115 274.713)',
+    'oklch(81.1% 0.111 293.571)',
+    'oklch(82.7% 0.119 306.383)',
+    'oklch(83.3% 0.145 321.434)',
+    'oklch(82.3% 0.12 346.018)',
+    'oklch(81% 0.117 11.638)',
   ];
 
   return (
     <form
-      className="flex flex-col gap-2 rounded-md bg-mauve-200 p-4"
+      className="flex flex-col gap-2 overflow-hidden rounded-md border-2 border-mauve-400"
       action={handleSubmit}
     >
-      <div className="flex gap-2">
+      <h3 className="bg-mauve-300 p-2 font-bold">Farbsettings</h3>
+      <div className="flex flex-wrap gap-2 px-2">
         {colors.map((color) => (
           <label
             style={{ backgroundColor: color }}
@@ -90,10 +108,11 @@ function PreferencesForm({ userColor }: { userColor: string }) {
           </label>
         ))}
       </div>
-      {state?.success}
-      <Button className="bg-active" type="submit">
-        Farbe ändern
-      </Button>
+      <div className="p-2">
+        <Button className="bg-active" type="submit">
+          Farbe ändern
+        </Button>
+      </div>
     </form>
   );
 }
