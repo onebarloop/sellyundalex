@@ -60,9 +60,6 @@ function Month({ month }: { month: TotalsAndUsersPerMonth[number] }) {
 
   useEffect(() => {
     if (!canvasRef.current) return;
-    const styles = getComputedStyle(document.documentElement);
-    const sellyColor = styles.getPropertyValue('--color-selly');
-    const alexColor = styles.getPropertyValue('--color-alex');
     Chart.register(ChartDataLabels);
     const chart = new Chart(canvasRef.current, {
       type: 'doughnut',
@@ -72,9 +69,7 @@ function Month({ month }: { month: TotalsAndUsersPerMonth[number] }) {
           {
             label: 'Betrag',
             data: month.users.map((u) => u.total),
-            backgroundColor: month.users.map((u) =>
-              u.name?.toLowerCase() === 'alex' ? alexColor : sellyColor,
-            ),
+            backgroundColor: month.users.map((u) => u.color!),
             hoverOffset: 4,
           },
         ],

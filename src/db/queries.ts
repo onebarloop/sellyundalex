@@ -43,6 +43,7 @@ const usersPerMonth = async () =>
       month: sql<string>`DATE_TRUNC('month', ${spendings.spendingDate})::date`,
       userId: users.id,
       userName: users.name,
+      userColor: users.color,
       total: sum(spendings.amount).mapWith(Number),
     })
     .from(spendings)
@@ -72,6 +73,7 @@ const totalsAndUsersPerMonth = async () => {
       .map((u) => ({
         id: u.userId,
         name: u.userName,
+        color: u.userColor,
         total: Number(u.total),
       })),
   }));

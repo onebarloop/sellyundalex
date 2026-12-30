@@ -17,7 +17,8 @@ export default function Invoice({
     <li>
       <h2 className="mb-2 font-bold">{toMonth(month.month)}</h2>
       <div
-        className={`grid grid-cols-3 border-b-8 p-3 ${debtor.name === 'Alex' ? 'border-alex' : 'border-selly'} items-center rounded-md bg-mauve-300`}
+        className={`grid grid-cols-3 items-center rounded-md border-b-8 bg-mauve-300 p-3`}
+        style={{ borderBottomColor: debtor.color! }}
       >
         <span>{debtor.name}</span>
         <span className="justify-self-center underline">
