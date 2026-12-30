@@ -11,6 +11,9 @@ export const users = pgTable('users', {
   name: varchar({ length: 255 }).notNull().unique(),
   passwordHash: varchar('password_hash', { length: 255 }).notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
+  color: varchar({ length: 256 })
+    .notNull()
+    .default('oklch(90.5% 0.182 98.111)'),
 });
 
 export const spendingTypeEnum = pgEnum('type', [

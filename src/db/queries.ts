@@ -8,7 +8,7 @@ import { cacheLife, cacheTag } from 'next/cache';
 const spendingsWithSpender = async () => {
   'use cache';
   cacheLife('hours');
-  cacheTag('spendings');
+  cacheTag('spendings', 'users');
 
   return await db.query.spendings.findMany({
     with: {
@@ -59,7 +59,7 @@ type UsersPerMonth = Awaited<ReturnType<typeof usersPerMonth>>;
 const totalsAndUsersPerMonth = async () => {
   'use cache';
   cacheLife('hours');
-  cacheTag('spendings');
+  cacheTag('spendings', 'users');
   const [totals, users] = await Promise.all([
     totalsPerMonth(),
     usersPerMonth(),
@@ -101,7 +101,24 @@ const totalsByMonthAndType = async () => {
 
 type TotalsByMonthAndType = Awaited<ReturnType<typeof totalsByMonthAndType>>;
 
-export { spendingsWithSpender, totalsAndUsersPerMonth, totalsByMonthAndType };
+const getUserData = async (id: number) => {
+  'use cache';
+  cacheTag('users');
+  const result = await db
+    .select({ name: users.name, color: users.color })
+    .from(users)
+    .where(eq(users.id, id));
+  return result[0];
+};
+
+type UserData = Awaited<ReturnType<typeof getUserData>>;
+
+export {
+  spendingsWithSpender,
+  totalsAndUsersPerMonth,
+  totalsByMonthAndType,
+  getUserData,
+};
 
 export type {
   SpendingWithSpender,
@@ -109,4 +126,5 @@ export type {
   UsersPerMonth,
   TotalsAndUsersPerMonth,
   TotalsByMonthAndType,
+  UserData,
 };

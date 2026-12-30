@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "color" varchar(256) DEFAULT 'oklch(90.5% 0.182 98.111)' NOT NULL;

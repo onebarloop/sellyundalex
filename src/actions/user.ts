@@ -1,5 +1,6 @@
 'use server';
 
+import { updateTag } from 'next/cache';
 import { db } from '../db/db';
 import { users } from '../db/schema';
 import { verifySession } from '../lib/session';
@@ -27,4 +28,16 @@ export async function setPassword(
     .where(eq(users.id, userId));
 
   return { success: 'Passwort geändert' };
+}
+
+export async function setPreferences(
+  prevState: { error: string } | { success: string } | undefined,
+  formData: FormData,
+) {
+  const { userId } = await verifySession();
+  const newColor = String(formData.get('color'));
+
+  await db.update(users).set({ color: newColor }).where(eq(users.id, userId));
+  updateTag('users');
+  return { success: 'Einstellungen geändert' };
 }
