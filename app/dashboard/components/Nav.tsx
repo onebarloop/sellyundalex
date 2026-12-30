@@ -12,6 +12,7 @@ export default function Nav() {
           className={`link ${pathname === '/dashboard' ? 'underline' : ''}`}
           href="/dashboard"
           transitionTypes={['dashboard-page']}
+          prefetch={true}
         >
           Ausgaben
         </Link>
@@ -20,6 +21,7 @@ export default function Nav() {
           className={`link ${pathname === '/dashboard/monatlich' ? 'underline' : ''}`}
           href="/dashboard/monatlich"
           transitionTypes={['dashboard-page']}
+          prefetch={true}
         >
           Monatlich
         </Link>
@@ -27,6 +29,7 @@ export default function Nav() {
           className={`link ${pathname === '/dashboard/statistik' ? 'underline' : ''}`}
           href="/dashboard/statistik"
           transitionTypes={['dashboard-page']}
+          prefetch={true}
         >
           Statistik
         </Link>
@@ -34,6 +37,7 @@ export default function Nav() {
           className={`link ${pathname === '/dashboard/abrechnung' ? 'underline' : ''}`}
           href="/dashboard/abrechnung"
           transitionTypes={['dashboard-page']}
+          prefetch={true}
         >
           Abrechnung
         </Link>

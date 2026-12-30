@@ -5,9 +5,9 @@ import { logout } from '@/src/actions/auth';
 import Button from '@/src/components/Button';
 import { verifySession } from '@/src/lib/session';
 import Link from 'next/link';
+import { Suspense } from 'react';
 
-export default async function Header() {
-  const { username } = await verifySession();
+export default function Header() {
   return (
     <header className="bg-background p-4 text-sm">
       <div className="mb-4 flex items-center justify-between gap-4">
@@ -16,7 +16,9 @@ export default async function Header() {
           href="/dashboard/settings"
           transitionTypes={['dashboard-page']}
         >
-          <span className="text-sm">Hallo {username}</span>
+          <Suspense>
+            <Welcome />
+          </Suspense>
           <Settings size={16} />
         </Link>
 
@@ -30,4 +32,9 @@ export default async function Header() {
       <Nav />
     </header>
   );
+}
+
+async function Welcome() {
+  const { username } = await verifySession();
+  return <span className="text-sm">Hallo {username}</span>;
 }

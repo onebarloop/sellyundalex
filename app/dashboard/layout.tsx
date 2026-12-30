@@ -1,8 +1,8 @@
 import SpendingForm from './components/SpendingForm';
 import Header from './components/Header';
-import { ViewTransition } from 'react';
+import { ViewTransition, Suspense } from 'react';
 
-export default async function Layout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -14,7 +14,9 @@ export default async function Layout({
         default="none"
         update={{ 'dashboard-page': 'dashboard-page', default: 'none' }}
       >
-        <main className="overflow-auto px-4">{children}</main>
+        <Suspense>
+          <main className="overflow-auto px-4">{children}</main>
+        </Suspense>
       </ViewTransition>
       <SpendingForm />
     </div>

@@ -49,6 +49,7 @@ export async function createSession(userId: number, username: string) {
 }
 
 export async function verifySession() {
+  'use cache: private';
   const cookieStore = await cookies();
 
   const token = cookieStore.get('session_token')?.value;
