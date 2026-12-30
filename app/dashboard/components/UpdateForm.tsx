@@ -71,6 +71,14 @@ export default function UpdateForm({ spending, userName }: Props) {
           type="number"
           value={spending.id}
         />
+        <input
+          readOnly
+          className="hidden"
+          id="spender-id"
+          name="spender-id"
+          type="number"
+          value={spending.spenderId}
+        />
         <Button
           className="text-foreground border-foreground bg-active mt-8 flex w-full items-center justify-between self-end rounded-md border-3 py-3 text-3xl font-bold"
           type="submit"
