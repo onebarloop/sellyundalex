@@ -14,10 +14,10 @@ export default function Invoice({
   }
 
   return (
-    <li>
-      <h2 className="mb-2 font-bold">{toMonth(month.month)}</h2>
+    <li className="overflow-hidden rounded-b-md">
+      <h2 className="bg-mauve-300 p-2 font-bold">{toMonth(month.month)}</h2>
       <div
-        className={`grid grid-cols-3 items-center rounded-md border-b-8 bg-mauve-300 p-3`}
+        className={`grid grid-cols-3 items-center bg-mauve-200 p-2`}
         style={{ borderBottomColor: debtor.color! }}
       >
         <span>{debtor.name}</span>
@@ -26,6 +26,12 @@ export default function Invoice({
         </span>
         <span className="justify-self-end">{creditor.name}</span>
       </div>
+      <div
+        style={{
+          background: `linear-gradient(to right, ${debtor.color}, ${creditor.color}  )`,
+        }}
+        className="h-2 w-full"
+      ></div>
     </li>
   );
 }
