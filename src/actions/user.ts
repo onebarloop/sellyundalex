@@ -30,14 +30,11 @@ export async function setPassword(
   return { success: 'Passwort geändert' };
 }
 
-export async function setPreferences(
-  prevState: { error: string } | { success: string } | undefined,
-  formData: FormData,
-) {
+export async function setPreferences(formData: FormData) {
   const { id } = await getCurrentUser();
   const newColor = String(formData.get('color'));
 
   await db.update(users).set({ color: newColor }).where(eq(users.id, id));
   updateTag('users');
-  return { success: 'Farbe geändert' };
+  return { message: 'Farbe geändert', color: newColor };
 }

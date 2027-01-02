@@ -3,7 +3,7 @@
 import { setPassword, setPreferences } from '@/src/actions/user';
 import Input from '@/src/components/Input';
 import Button from '@/src/components/Button';
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useEffect, useState, useTransition } from 'react';
 import { UserData } from '@/src/db/queries';
 import { useToast } from '@/src/hooks/useToast';
 
@@ -56,18 +56,16 @@ function PasswordForm() {
 }
 
 function PreferencesForm({ userColor }: { userColor: string }) {
-  const [state, formAction, isPending] = useActionState(
-    setPreferences,
-    undefined,
-  );
+  const [isPending, startTransition] = useTransition();
   const [selected, setSelected] = useState(userColor);
-
   const { showToast } = useToast();
 
-  useEffect(() => {
-    if (!state) return;
-    showToast(state.success, userColor);
-  }, [state]);
+  const handleSubmit = (formData: FormData) => {
+    startTransition(async () => {
+      const { message, color } = await setPreferences(formData);
+      showToast(message, color);
+    });
+  };
 
   const colors = [
     'oklch(80.8% 0.114 19.571)',
@@ -92,7 +90,7 @@ function PreferencesForm({ userColor }: { userColor: string }) {
   return (
     <form
       className="flex flex-col gap-2 overflow-hidden rounded-md border-2 border-mauve-400"
-      action={formAction}
+      action={handleSubmit}
     >
       <h3 className="bg-mauve-300 p-2 font-bold">Userfarbe</h3>
       <div className="grid grid-cols-7 gap-2 px-2">

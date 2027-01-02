@@ -5,6 +5,7 @@ export function useToast() {
   const toastId = useRef<Id | null>(null);
   const notify = (message: string, color: string) =>
     (toastId.current = toast.success(message, {
+      autoClose: 2000,
       className: '[&_svg]:fill-[var(--user-color)]! font-bold! text-sm!',
       progressClassName: 'bg-[var(--user-color)]!',
       style: {
