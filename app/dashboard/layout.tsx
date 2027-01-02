@@ -1,7 +1,7 @@
 import SpendingForm from './components/SpendingForm';
 import Header from './components/Header';
 import { ViewTransition, Suspense } from 'react';
-
+import Toast from '@/src/components/Toast';
 export default function Layout({
   children,
 }: Readonly<{
@@ -19,6 +19,7 @@ export default function Layout({
         </Suspense>
       </ViewTransition>
       <SpendingForm />
+      <Toast />
     </div>
   );
 }

@@ -3,13 +3,14 @@
 import { setPassword, setPreferences } from '@/src/actions/user';
 import Input from '@/src/components/Input';
 import Button from '@/src/components/Button';
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { UserData } from '@/src/db/queries';
+import { useToast } from '@/src/hooks/useToast';
 
 export default function SettingsForm({ user }: { user: UserData }) {
   return (
     <div className="flex flex-col gap-4">
-      <PreferencesForm key={user.color} userColor={user.color} />
+      <PreferencesForm userColor={user.color} />
       <PasswordForm />
     </div>
   );
@@ -59,10 +60,15 @@ function PreferencesForm({ userColor }: { userColor: string }) {
     setPreferences,
     undefined,
   );
-
   const [selected, setSelected] = useState(userColor);
 
-  console.log(selected);
+  const { showToast } = useToast();
+
+  useEffect(() => {
+    if (!state) return;
+    showToast(state.success, userColor);
+  }, [state]);
+
   const colors = [
     'oklch(80.8% 0.114 19.571)',
     'oklch(83.7% 0.128 66.29)',
@@ -102,8 +108,8 @@ function PreferencesForm({ userColor }: { userColor: string }) {
               name="color"
               value={color}
               type="radio"
-              checked={color === selected}
-              onChange={(e) => setSelected(e.target.value)}
+              defaultChecked={color === userColor}
+              onChange={() => setSelected(color)}
             />
           </label>
         ))}
@@ -112,7 +118,7 @@ function PreferencesForm({ userColor }: { userColor: string }) {
         <Button
           className="bg-active"
           type="submit"
-          disabled={selected === userColor}
+          disabled={selected === userColor || isPending}
         >
           Farbe ändern
         </Button>

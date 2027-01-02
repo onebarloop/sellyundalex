@@ -39,5 +39,5 @@ export async function setPreferences(
 
   await db.update(users).set({ color: newColor }).where(eq(users.id, id));
   updateTag('users');
-  return { success: 'Einstellungen geändert' };
+  return { success: 'Farbe geändert' };
 }
